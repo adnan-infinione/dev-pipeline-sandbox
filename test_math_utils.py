@@ -1,4 +1,6 @@
-from math_utils import add, subtract, multiply
+import pytest
+
+from math_utils import add, subtract, multiply, divide
 
 
 def test_add():
@@ -14,3 +16,13 @@ def test_subtract():
 def test_multiply():
     assert multiply(2, 3) == 6
     assert multiply(0, 100) == 0
+
+
+def test_divide():
+    assert divide(6, 3) == 2
+    assert divide(1, 2) == 0.5
+
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError, match="Cannot divide by zero"):
+        divide(1, 0)
