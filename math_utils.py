@@ -11,3 +11,7 @@ def subtract(a, b):
 
 def multiply(a, b):
     return a * b
+
+
+def subtract_abs(a, b):
+    return abs(a - b)
